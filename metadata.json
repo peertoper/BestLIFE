@@ -1,0 +1,6 @@
+{
+  "name": "Эволюция Бытия",
+  "description": "Интерактивное мобильное исследование высших экзистенциальных качеств и действий по семи духовным, философским и системным парадигмам.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

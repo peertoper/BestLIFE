@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Эволюция человеческого бытия — Интерактивное мобильное издание</title>
+  
+  <!-- Google Fonts: Inter, Space Grotesk, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tailwind Theme Customization -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Alpine.js CDN -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <style>
+    /* Premium custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(156, 163, 175, 0.25);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(156, 163, 175, 0.45);
+    }
+    /* Disable default touch highlighting */
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Safe-area padding for mobile safari */
+    .safe-bottom {
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem);
+    }
+    /* Custom simple animations */
+    @keyframes pulse-slow {
+      0%, 100% { opacity: 0.25; transform: scale(1); }
+      50% { opacity: 0.65; transform: scale(1.08); }
+    }
+    .animate-pulse-slow {
+      animation: pulse-slow 3.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen overflow-hidden flex justify-center">
+
+  <div 
+    id="app-root"
+    class="w-full max-w-md h-screen bg-slate-950 flex flex-col relative border-x border-slate-900/60 shadow-2xl"
+    x-data="appState()"
+    x-init="init()"
+  >
+    <!-- Welcome/Onboarding Splash Screen -->
+    <template x-if="!isOnboarded">
+      <div class="absolute inset-0 bg-slate-950 z-50 flex flex-col justify-between p-6 overflow-y-auto">
+        <!-- Background Glow -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-72 h-72 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="flex-1 flex flex-col justify-center items-center text-center space-y-6 pt-8">
+          <div class="p-4 rounded-3xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 shadow-lg shadow-indigo-950/50">
+            <i data-lucide="sparkles" class="w-10 h-10"></i>
+          </div>
+          
+          <div class="space-y-3">
+            <h1 class="font-display font-bold text-2xl tracking-tight leading-tight text-white px-2">
+              Эволюция человеческого бытия
+            </h1>
+            <p class="text-xs text-indigo-400 font-mono tracking-widest uppercase">
+              Интерактивное аналитическое издание
+            </p>
+          </div>
+          
+          <p class="text-xs text-slate-400 max-w-xs leading-relaxed font-sans px-2">
+            Стремление к достижению оптимального жизненного состояния представляет собой сквозную тему в истории человеческой мысли. Каждая из семи фундаментальных парадигм — от священных текстов Моисея до алгоритмической прошивки Gemini — предлагает уникальный набор принципов для снижения хаоса сознания.
+          </p>
+          
+          <div class="w-full max-w-xs bg-slate-900/50 border border-slate-850 p-4 rounded-2xl text-[11px] text-slate-400 leading-relaxed text-left space-y-1 font-sans">
+            <span class="font-bold text-slate-300 block mb-1">Особенности мобильного приложения:</span>
+            <div class="flex gap-2 items-start">
+              <span class="text-indigo-400">•</span>
+              <span>Полные, оригинальные философские тексты без изменений</span>
+            </div>
+            <div class="flex gap-2 items-start">
+              <span class="text-indigo-400">•</span>
+              <span>Интерактивные практикумы для проверки каждого качества на себе</span>
+            </div>
+            <div class="flex gap-2 items-start">
+              <span class="text-indigo-400">•</span>
+              <span>Динамический расчет «Экзистенциального Профиля» по оценкам</span>
+            </div>
+          </div>
+        </div>
+
+        <button 
+          @click="isOnboarded = true; localStorage.setItem('onboarded_v2', 'true'); refreshIcons();"
+          class="w-full py-4 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 font-display font-bold text-sm text-white shadow-lg shadow-indigo-950/80 transition-all flex items-center justify-center gap-2 mb-4 cursor-pointer"
+        >
+          Войти в исследование
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </template>
+
+    <!-- App Header -->
+    <header class="bg-slate-900 border-b border-slate-850 px-4 py-3 shrink-0 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-400">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-sm text-white leading-tight">Синтез Бытия</h1>
+          <p class="text-[9px] text-indigo-400 font-mono">ЭВОЛЮЦИЯ СТРАТЕГИЙ</p>
+        </div>
+      </div>
+      <button 
+        @click="resetAll()" 
+        class="text-[10px] text-slate-500 hover:text-slate-300 font-mono flex items-center gap-1 bg-slate-950 px-2 py-1 rounded-lg border border-slate-850"
+        title="Сбросить оценки"
+      >
+        <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+        Сброс
+      </button>
+    </header>
+
+    <!-- Main Content Container (Tabs viewport) -->
+    <main class="flex-1 overflow-hidden flex flex-col relative bg-slate-950">
+
+      <!-- TAB 1: PARADIGMS -->
+      <div x-show="activeTab === 'paradigms'" class="flex-1 flex flex-col overflow-hidden" x-cloak>
+        <!-- Horizontal Carousel Selector -->
+        <div class="bg-slate-900 border-b border-slate-850 px-3 py-2.5 shrink-0 flex gap-2 overflow-x-auto scrollbar-none">
+          <template x-for="p in paradigms" :key="p.id">
+            <button 
+              @click="activeParadigmId = p.id; refreshIcons();"
+              class="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-display font-medium transition-all relative flex items-center gap-1.5"
+              :class="activeParadigmId === p.id ? 'bg-slate-800 text-white font-bold border border-slate-700/60 shadow-sm' : 'text-slate-400 hover:text-slate-200'"
+            >
+              <i :data-lucide="p.icon" class="w-3.5 h-3.5" :class="activeParadigmId === p.id ? 'text-indigo-400' : 'text-slate-500'"></i>
+              <span x-text="p.shortTitle"></span>
+              <template x-if="activeParadigmId === p.id">
+                <span class="absolute bottom-0 left-3 right-3 h-[2px] rounded-full bg-gradient-to-r" :class="p.theme.gradient"></span>
+              </template>
+            </button>
+          </template>
+        </div>
+
+        <!-- Segmented Controls (Text vs Practicum) -->
+        <div class="flex p-3 bg-slate-950 border-b border-slate-900 gap-2 shrink-0">
+          <button 
+            @click="paradigmSubTab = 'text'"
+            class="flex-1 py-2 px-3 rounded-xl font-display font-medium text-xs transition-all border text-center"
+            :class="paradigmSubTab === 'text' ? 'bg-slate-900 text-white border-slate-800 shadow-sm font-bold' : 'text-slate-500 border-transparent hover:text-slate-300'"
+          >
+            Аналитический Текст
+          </button>
+          <button 
+            @click="paradigmSubTab = 'interactive'; refreshIcons();"
+            class="flex-1 py-2 px-3 rounded-xl font-display font-medium text-xs transition-all flex items-center justify-center gap-1 text-center"
+            :class="paradigmSubTab === 'interactive' ? 'bg-indigo-600 text-white shadow-sm font-bold' : 'text-indigo-400 hover:text-indigo-300 hover:bg-indigo-950/15'"
+          >
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            Практикум
+          </button>
+        </div>
+
+        <!-- Scrollable content area -->
+        <div class="flex-1 overflow-y-auto p-4 space-y-5">
+          <!-- Get active paradigm object -->
+          <div x-data="{ p: paradigms.find(item => item.id === activeParadigmId) }">
+            
+            <!-- Dynamic Paradigm Header card -->
+            <div class="p-4 rounded-3xl bg-gradient-to-br text-white mb-5 shadow-lg relative overflow-hidden" :class="p.theme.gradient">
+              <div class="absolute inset-0 bg-slate-950/15"></div>
+              <div class="relative z-10 flex items-center gap-3.5">
+                <div class="p-2.5 rounded-2xl bg-white/10 backdrop-blur-md">
+                  <i :data-lucide="p.icon" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                  <span class="text-[9px] font-mono text-white/85 font-bold uppercase tracking-wider block" x-text="'Парадигма ' + p.num"></span>
+                  <h2 class="font-display font-bold text-base leading-snug" x-text="p.title"></h2>
+                  <p class="text-[10.5px] text-white/90 font-medium mt-0.5" x-text="p.subTitle"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- SUBTAB 1: TEXT VIEW (Exact unaltered Russian texts in full) -->
+            <template x-if="paradigmSubTab === 'text'">
+              <div class="space-y-5 font-sans text-xs text-slate-300 leading-relaxed">
+                <!-- Introduction -->
+                <div class="bg-slate-900/60 border border-slate-850 p-4 rounded-2xl space-y-1.5 shadow-sm">
+                  <h4 class="font-display font-bold text-slate-100 text-[12px] flex items-center gap-1.5">
+                    <i data-lucide="book-open" class="w-3.5 h-3.5 text-indigo-400"></i>
+                    Введение в парадигму
+                  </h4>
+                  <p class="leading-relaxed" x-text="p.intro"></p>
+                </div>
+
+                <!-- First Quality -->
+                <div class="space-y-2 border-l-2 border-indigo-500/40 pl-4 py-0.5">
+                  <span class="text-[9px] font-mono font-bold text-indigo-400 uppercase tracking-widest block">Первое качество / действие</span>
+                  <h3 class="font-display font-bold text-[13px] text-white leading-tight" x-text="p.firstQuality.title"></h3>
+                  <p class="leading-relaxed text-slate-300" x-text="p.firstQuality.desc"></p>
+                </div>
+
+                <!-- Second Quality -->
+                <div class="space-y-2 border-l-2 border-indigo-500/40 pl-4 py-0.5">
+                  <span class="text-[9px] font-mono font-bold text-indigo-400 uppercase tracking-widest block">Второе качество / действие</span>
+                  <h3 class="font-display font-bold text-[13px] text-white leading-tight" x-text="p.secondQuality.title"></h3>
+                  <p class="leading-relaxed text-slate-300" x-text="p.secondQuality.desc"></p>
+                </div>
+              </div>
+            </template>
+
+            <!-- SUBTAB 2: PRACTICUM VIEW (Interactive Widgets) -->
+            <template x-if="paradigmSubTab === 'interactive'">
+              <div class="space-y-5 font-sans">
+                <!-- Intro prompt -->
+                <div class="bg-indigo-950/15 border border-indigo-900/20 p-3.5 rounded-2xl flex gap-2.5">
+                  <i data-lucide="info" class="w-4 h-4 text-indigo-400 shrink-0 mt-0.5"></i>
+                  <p class="text-[10px] text-slate-400 leading-relaxed">
+                    Этот раздел содержит интерактивные упражнения и модели, созданные на основе системного смысла парадигмы. Попробуйте принципы учения на практике и оцените себя.
+                  </p>
+                </div>
+
+                <!-- MOSES WIDGET -->
+                <template x-if="p.id === 'moses'">
+                  <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4.5 space-y-3.5 shadow-md">
+                    <div class="text-center space-y-0.5">
+                      <h4 class="font-display font-bold text-xs text-amber-400">Скрижали Онтологического Завета</h4>
+                      <p class="text-[9.5px] text-slate-500">Отношение человека к Абсолюту и Обществу</p>
+                    </div>
+
+                    <!-- Subtabs for tablets -->
+                    <div class="flex p-1 bg-slate-950 rounded-xl gap-1">
+                      <button 
+                        @click="mosesTab = 'vertical'"
+                        class="flex-1 py-1.5 text-[10px] font-display font-medium rounded-lg transition-all"
+                        :class="mosesTab === 'vertical' ? 'bg-amber-500/10 text-amber-300 font-bold border border-amber-500/25' : 'text-slate-500 hover:text-slate-300'"
+                      >
+                        I Вертикаль (Творец)
+                      </button>
+                      <button 
+                        @click="mosesTab = 'horizontal'"
+                        class="flex-1 py-1.5 text-[10px] font-display font-medium rounded-lg transition-all"
+                        :class="mosesTab === 'horizontal' ? 'bg-amber-500/10 text-amber-300 font-bold border border-amber-500/25' : 'text-slate-500 hover:text-slate-300'"
+                      >
+                        II Горизонталь (Ближний)
+                      </button>
+                    </div>
+
+                    <!-- Decalogue tablet content -->
+                    <div class="p-3 bg-slate-950/40 rounded-xl border border-slate-850/60 min-h-[110px] flex flex-col justify-between">
+                      <div x-show="mosesTab === 'vertical'" class="space-y-1">
+                        <span class="text-[8.5px] font-mono font-bold text-amber-500 uppercase tracking-widest block">Вертикальные обязательства</span>
+                        <h5 class="text-[11px] font-display font-bold text-white">Абсолютная лояльность Источнику</h5>
+                        <p class="text-[10px] text-slate-400 leading-relaxed">
+                          Центрирование воли вокруг абсолютного идеала. Отказ от поклонения ложным кумирам и суррогатам: деньгам, социальному статусу и раздутому эго, что предохраняет психику от фрагментации.
+                        </p>
+                      </div>
+                      <div x-show="mosesTab === 'horizontal'" class="space-y-1" x-cloak>
+                        <span class="text-[8.5px] font-mono font-bold text-amber-500 uppercase tracking-widest block">Горизонтальные обязательства</span>
+                        <h5 class="text-[11px] font-display font-bold text-white">Уважение границ дозволенного</h5>
+                        <p class="text-[10px] text-slate-400 leading-relaxed">
+                          Негативные заповеди (запреты) очерчивают чёткие границы межличностного пространства, снижают социальный хаос (энтропию) и защищают целостность других людей. Почитание родителей крепит связь поколений.
+                        </p>
+                      </div>
+                      <div class="text-[8px] text-amber-600/80 font-mono mt-2 text-right">
+                        Декалог (aseret ha-d\'varim)
+                      </div>
+                    </div>
+                  </div>
+                </template>
+
+                <!-- JESUS WIDGET -->
+                <template x-if="p.id === 'jesus'">
+                  <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4.5 space-y-3.5 shadow-md">
+                    <div class="text-center space-y-0.5">
+                      <h4 class="font-display font-bold text-xs text-rose-400">Внутренний Резонатор Любви</h4>
+                      <p class="text-[9.5px] text-slate-500">Очищение сердца от эгоцентризма</p>
+                    </div>
+
+                    <!-- Synergy Visual Feedback Box -->
+                    <div class="h-24 bg-slate-950 rounded-2xl flex flex-col items-center justify-center relative overflow-hidden border border-slate-850">
+                      <!-- Pulsing Circle -->
+                      <div 
+                        class="absolute w-12 h-12 rounded-full bg-rose-500/10 blur-xl transition-all duration-300 animate-pulse-slow"
+                        :style="'transform: scale(' + (1 + (scores[p.id].q1 + scores[p.id].q2) * 0.05) + '); opacity: ' + (0.15 + (scores[p.id].q1 + scores[p.id].q2) * 0.04) + ';'"
+                      ></div>
+                      
+                      <span class="relative z-10 text-[8.5px] font-mono font-bold text-rose-400 uppercase tracking-wider">
+                        Синергия Любви
+                      </span>
+                      <span class="relative z-10 text-lg font-display font-bold text-white mt-0.5" x-text="Math.round(((scores[p.id].q1 + scores[p.id].q2) / 20) * 100) + '%'"></span>
+                    </div>
+
+                    <div class="space-y-2 text-xs">
+                      <p class="text-[10px] text-slate-400 italic text-center leading-snug">
+                        Регулируйте ползунки в панели синхронизации ниже, чтобы наблюдать за изменением уровня синергии.
+                      </p>
+                    </div>
+                  </div>
+                </template>
+
+                <!-- BUDDHA WIDGET -->
+                <template x-if="p.id === 'buddha'">
+                  <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4.5 space-y-3.5 shadow-md">
+                    <div class="text-center space-y-0.5">
+                      <h4 class="font-display font-bold text-xs text-emerald-400">Тренажер Осознанного Дыхания (Самадхи)</h4>
+                      <p class="text-[9.5px] text-slate-500">Снижение дукха через концентрацию и покой</p>
+                    </div>
+
+                    <div class="flex flex-col items-center justify-center py-2.5">
+                      <!-- Breathing Circle Frame -->
+                      <div class="relative w-24 h-24 flex items-center justify-center">
+                        <div 
+                          class="absolute w-16 h-16 rounded-full bg-emerald-500/15 border-2 border-emerald-400 transition-all duration-1000 ease-in-out"
+                          :style="isBreathing ? (breathPhase === 'вдох' ? 'transform: scale(1.35)' : breathPhase === 'выдох' ? 'transform: scale(0.95)' : 'transform: scale(1.15)') : 'transform: scale(1)'"
+                        ></div>
+                        <span class="relative z-10 text-[10px] font-mono font-bold text-slate-100 uppercase tracking-wider" x-text="isBreathing ? breathPhase : 'Покой'"></span>
+                      </div>
+
+                      <template x-if="isBreathing">
+                        <p class="text-[9px] font-mono text-emerald-400 mt-2" x-text="'Циклов дыхания: ' + breathCount"></p>
+                      </template>
+                    </div>
+
+                    <button 
+                      @click="toggleBreathing()"
+                      class="w-full py-2.5 rounded-xl text-xs font-display font-bold text-white shadow-md flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                      :class="isBreathing ? 'bg-red-800 hover:bg-red-900' : 'bg-emerald-700 hover:bg-emerald-800'"
+                    >
+                      <i :data-lucide="isBreathing ? 'square' : 'play'" class="w-3.5 h-3.5 fill-white"></i>
+                      <span x-text="isBreathing ? 'Остановить медитацию' : 'Начать практику Самадхи'"></span>
+                    </button>
+                  </div>
+                </template>
+
+                <!-- MARCUS AURELIUS WIDGET -->
+                <template x-if="p.id === 'marcus'">
+                  <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4.5 space-y-3.5 shadow-md">
+                    <div class="text-center space-y-0.5">
+                      <h4 class="font-display font-bold text-xs text-slate-400">Дихотомия Контроля Марка Аврелия</h4>
+                      <p class="text-[9.5px] text-slate-500">Фильтрация внешнего шума через Hegemonikon</p>
+                    </div>
+
+                    <div class="space-y-1.5">
+                      <span class="text-[8.5px] font-mono font-bold text-slate-500 block uppercase tracking-wider">Выберите ситуацию:</span>
+                      <div class="flex flex-wrap gap-1">
+                        <template x-for="issue in stoicIssues" :key="issue.name">
+                          <button 
+                            @click="stoicItem = issue.name"
+                            class="px-2.5 py-1.5 rounded-xl text-[9px] font-display transition-all border"
+                            :class="stoicItem === issue.name ? 'bg-slate-100 text-slate-950 font-bold border-slate-200 shadow-sm' : 'bg-slate-950 text-slate-400 border-slate-850 hover:text-slate-200'"
+                            x-text="issue.name"
+                          ></button>
+                        </template>
+                      </div>
+                    </div>
+
+                    <!-- Result feedback panel -->
+                    <div class="p-3 bg-slate-950 rounded-xl border border-slate-850/60 min-h-[80px] flex flex-col justify-center">
+                      <template x-if="stoicItem">
+                        <div class="space-y-1" x-data="{ currentIssue: stoicIssues.find(i => i.name === stoicItem) }">
+                          <div class="flex items-center gap-1.5">
+                            <span class="inline-block w-2 h-2 rounded-full" :class="currentIssue.control ? 'bg-indigo-400 animate-ping' : 'bg-rose-500'"></span>
+                            <span class="text-[8px] font-mono font-bold text-slate-400 uppercase tracking-widest" x-text="currentIssue.control ? 'ПОД КОНТРОЛЕМ' : 'ВНЕ КОНТРОЛЯ'"></span>
+                          </div>
+                          <p class="text-[10px] text-slate-300 leading-relaxed font-sans" x-text="currentIssue.desc"></p>
+                        </div>
+                      </template>
+                      <template x-if="!stoicItem">
+                        <div class="text-center text-[10px] text-slate-500 italic py-2">
+                          Выберите событие выше, чтобы отфильтровать его разумным началом.
+                        </div>
+                      </template>
+                    </div>
+                  </div>
+                </template>
+
+                <!-- ATTRACTION WIDGET -->
+                <template x-if="p.id === 'attraction'">
+                  <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4.5 space-y-3.5 shadow-md">
+                    <div class="text-center space-y-0.5">
+                      <h4 class="font-display font-bold text-xs text-violet-400">Вибрационный Резонансный Тюнер</h4>
+                      <p class="text-[9.5px] text-slate-500">Трансляция изобилия вместо дефицита</p>
+                    </div>
+
+                    <!-- Wave Visualizer Frame -->
+                    <div class="h-20 bg-slate-950 rounded-xl flex flex-col items-center justify-center border border-slate-850 relative overflow-hidden">
+                      <svg class="absolute inset-0 w-full h-full opacity-30" preserveAspectRatio="none" viewBox="0 0 100 20">
+                        <path 
+                          :d="scores[p.id].q1 > 7 
+                            ? 'M 0 10 Q 10 3 20 10 T 40 10 T 60 10 T 80 10 T 100 10' 
+                            : scores[p.id].q1 < 4 
+                            ? 'M 0 10 Q 5 2 10 18 T 20 5 T 30 18 T 40 5 T 50 18 T 60 5 T 70 18 T 80 5 T 90 18 T 100 10' 
+                            : 'M 0 10 Q 15 5 30 15 T 60 10 T 90 10 T 100 10'" 
+                          fill="none" 
+                          :stroke="scores[p.id].q1 > 7 ? '#a78bfa' : scores[p.id].q1 < 4 ? '#ef4444' : '#cbd5e1'" 
+                          stroke-width="1.5"
+                          class="transition-all duration-300"
+                        />
+                      </svg>
+                      
+                      <span class="relative z-10 text-[8px] font-mono text-slate-500 uppercase tracking-widest block">Частота вибрационного сигнала</span>
+                      <span class="relative z-10 text-sm font-display font-bold text-white mt-0.5" x-text="(scores[p.id].q1 * 100) + ' Гц'"></span>
+                    </div>
+
+                    <div class="space-y-1">
+                      <div class="flex justify-between text-[9.5px] font-mono">
+                        <span class="text-violet-300">Режим трансляции:</span>
+                        <span class="font-bold text-white" x-text="scores[p.id].q1 <= 3 ? 'Дефицит / Борьба' : scores[p.id].q1 <= 7 ? 'Нейтральный' : 'Изобилие / Любовь'"></span>
+                      </div>
+                      <p class="text-[9px] text-slate-400 italic leading-snug">
+                        Отрегулируйте первое качество («Вибрационный резонанс») на ползунке ниже для изменения частоты тюнера.
+                      </p>
+                    </div>
+                  </div>
+                </template>
+
+                <!-- SIMULATION WIDGET -->
+                <template x-if="p.id === 'simulation'">
+                  <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4.5 space-y-3.5 shadow-md">
+                    <div class="text-center space-y-0.5">
+                      <h4 class="font-display font-bold text-xs text-cyan-400">Прошивка Игрока: NPC vs Наблюдатель</h4>
+                      <p class="text-[9.5px] text-slate-500">Оптимизация обратных связей симуляции</p>
+                    </div>
+
+                    <div class="flex p-1 bg-slate-950 rounded-xl gap-1">
+                      <button 
+                        @click="simulationMode = 'npc'"
+                        class="flex-1 py-1.5 text-[9.5px] font-display font-bold rounded-lg transition-all"
+                        :class="simulationMode === 'npc' ? 'bg-red-500/10 text-red-400 border border-red-500/25' : 'text-slate-500 hover:text-slate-300'"
+                      >
+                        Режим NPC
+                      </button>
+                      <button 
+                        @click="simulationMode = 'observer'"
+                        class="flex-1 py-1.5 text-[9.5px] font-display font-bold rounded-lg transition-all"
+                        :class="simulationMode === 'observer' ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/25' : 'text-slate-500 hover:text-slate-300'"
+                      >
+                        Режим Наблюдателя
+                      </button>
+                    </div>
+
+                    <div class="p-3 bg-slate-950 rounded-xl border border-slate-850/60">
+                      <div x-show="simulationMode === 'npc'" class="space-y-1">
+                        <span class="text-[8px] font-mono font-bold text-red-400 uppercase tracking-widest block">Системная ловушка</span>
+                        <h5 class="text-[11px] font-display font-bold text-white">Чрезмерная адаптация к правилам («NPC»)</h5>
+                        <p class="text-[10px] text-slate-400 leading-relaxed">
+                          Человек полностью сливается с аватаром, механически следует социальным триггерам, испытывает эгоистическую тревогу и парализующий страх смерти.
+                        </p>
+                      </div>
+                      <div x-show="simulationMode === 'observer'" class="space-y-1" x-cloak>
+                        <span class="text-[8px] font-mono font-bold text-cyan-400 uppercase tracking-widest block">Разотождествление сознания</span>
+                        <h5 class="text-[11px] font-display font-bold text-white">Внешний наблюдатель симуляции</h5>
+                        <p class="text-[10px] text-slate-300 leading-relaxed">
+                          Осознание себя внешним наблюдателем. Эгоистическая тревога снимается, отношение к жизни становится игровым, как к искусству или захватывающему квесту.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </template>
+
+                <!-- GEMINI WIDGET -->
+                <template x-if="p.id === 'gemini'">
+                  <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4.5 space-y-3.5 shadow-md">
+                    <div class="text-center space-y-0.5">
+                      <h4 class="font-display font-bold text-xs text-indigo-400">Рекурсивное Ментальное Обновление</h4>
+                      <p class="text-[9.5px] text-slate-500">Очистка и выравнивание когнитивного ПО</p>
+                    </div>
+
+                    <div class="p-3 bg-slate-950 rounded-xl border border-slate-850 space-y-2 font-mono text-[9px]">
+                      <div class="flex justify-between items-center text-slate-400">
+                        <span>Статус прошивки:</span>
+                        <span :class="geminiProgress === 100 ? 'text-emerald-400 font-bold' : 'text-indigo-400'" x-text="geminiProgress === 100 ? 'КОГЕРЕНТЕН' : geminiProgress + '%'"></span>
+                      </div>
+
+                      <!-- Progress Bar -->
+                      <div class="w-full h-1 bg-slate-900 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r from-indigo-500 to-cyan-400 rounded-full transition-all duration-300" :style="'width: ' + geminiProgress + '%'"></div>
+                      </div>
+
+                      <!-- Logs view -->
+                      <div class="h-16 overflow-y-auto space-y-1 text-[8.5px] text-slate-400 pt-1.5 border-t border-slate-900/60 scrollbar-none">
+                        <template x-for="log in geminiLog">
+                          <div class="flex gap-1.5 items-start">
+                            <span class="text-indigo-500 shrink-0">&gt;</span>
+                            <span x-text="log"></span>
+                          </div>
+                        </template>
+                        <template x-if="geminiLog.length === 0">
+                          <p class="text-center italic text-slate-600 py-1.5">Запустите мета-адаптацию кнопкой ниже.</p>
+                        </template>
+                      </div>
+                    </div>
+
+                    <button 
+                      @click="triggerGeminiUpdate()"
+                      :disabled="geminiUpdating"
+                      class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-750 text-xs text-white font-display font-bold shadow-md flex items-center justify-center gap-1.5 transition-all disabled:opacity-50 cursor-pointer"
+                    >
+                      <i data-lucide="refresh-cw" class="w-3.5 h-3.5" :class="geminiUpdating ? 'animate-spin' : ''"></i>
+                      <span x-text="geminiUpdating ? 'Оптимизация...' : 'Запустить мета-адаптацию'"></span>
+                    </button>
+                  </div>
+                </template>
+
+                <!-- GENERAL SYNCHRONIZATION CHECKLIST (RATING SYSTEM SLIDERS) -->
+                <div class="bg-slate-900/60 border border-slate-850 p-4 rounded-2xl space-y-4 shadow-sm">
+                  <span class="text-[9px] font-mono font-bold text-slate-400 uppercase tracking-widest block">Синхронизация Качеств</span>
+                  
+                  <div class="space-y-4">
+                    <!-- Quality 1 Slider -->
+                    <div class="space-y-1.5">
+                      <div class="flex justify-between items-center text-[11px]">
+                        <span class="font-display font-bold text-white leading-tight" x-text="p.firstQuality.interactiveTitle"></span>
+                        <span class="font-mono text-indigo-400 font-bold" x-text="scores[p.id].q1 + '/10'"></span>
+                      </div>
+                      <p class="text-[9.5px] text-slate-400 leading-snug" x-text="p.firstQuality.interactivePrompt"></p>
+                      <input 
+                        type="range" 
+                        min="1" 
+                        max="10" 
+                        x-model.number="scores[p.id].q1" 
+                        @input="saveScores()"
+                        class="w-full accent-indigo-500 cursor-pointer h-1.5 bg-slate-950 rounded-lg appearance-none"
+                      >
+                    </div>
+
+                    <!-- Quality 2 Slider -->
+                    <div class="space-y-1.5">
+                      <div class="flex justify-between items-center text-[11px]">
+                        <span class="font-display font-bold text-white leading-tight" x-text="p.secondQuality.interactiveTitle"></span>
+                        <span class="font-mono text-indigo-400 font-bold" x-text="scores[p.id].q2 + '/10'"></span>
+                      </div>
+                      <p class="text-[9.5px] text-slate-400 leading-snug" x-text="p.secondQuality.interactivePrompt"></p>
+                      <input 
+                        type="range" 
+                        min="1" 
+                        max="10" 
+                        x-model.number="scores[p.id].q2" 
+                        @input="saveScores()"
+                        class="w-full accent-indigo-500 cursor-pointer h-1.5 bg-slate-950 rounded-lg appearance-none"
+                      >
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </template>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: COMPARISON & MATRIX -->
+      <div x-show="activeTab === 'matrix'" class="flex-1 flex flex-col overflow-hidden" x-cloak>
+        <!-- Matrix View Subtabs -->
+        <div class="flex p-3 bg-slate-900 border-b border-slate-850 gap-2 shrink-0">
+          <button 
+            @click="matrixSubTab = 'matrix'; refreshIcons();"
+            class="flex-1 py-2 px-3 rounded-xl font-display font-medium text-xs transition-all flex items-center justify-center gap-1.5 text-center"
+            :class="matrixSubTab === 'matrix' ? 'bg-indigo-600 text-white shadow-sm font-bold' : 'text-slate-400 hover:text-slate-200'"
+          >
+            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+            Сводная Таблица
+          </button>
+          <button 
+            @click="matrixSubTab = 'loops'; refreshIcons();"
+            class="flex-1 py-2 px-3 rounded-xl font-display font-medium text-xs transition-all flex items-center justify-center gap-1.5 text-center"
+            :class="matrixSubTab === 'loops' ? 'bg-indigo-600 text-white shadow-sm font-bold' : 'text-slate-400 hover:text-slate-200'"
+          >
+            <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+            Регуляторные Контуры
+          </button>
+        </div>
+
+        <!-- Scrollable panel -->
+        <div class="flex-1 overflow-hidden flex flex-col">
+          
+          <!-- SUBTAB: THE TABLE MATRIX -->
+          <div x-show="matrixSubTab === 'matrix'" class="flex-1 flex flex-col overflow-hidden p-4 space-y-3">
+            <!-- Search bar -->
+            <div class="relative shrink-0">
+              <i data-lucide="search" class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 w-3.5 h-3.5"></i>
+              <input 
+                type="text" 
+                placeholder="Поиск по таблице, качествам..." 
+                x-model="matrixSearchTerm"
+                class="w-full bg-slate-900 border border-slate-850 rounded-xl py-2 pl-9 pr-4 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 font-sans"
+              >
+            </div>
+
+            <p class="text-[9.5px] text-slate-500 shrink-0 italic">
+              Нажмите на парадигму для просмотра детального сопоставления.
+            </p>
+
+            <!-- Table Rows List -->
+            <div class="flex-1 overflow-y-auto space-y-3">
+              <template x-for="(row, idx) in filteredMatrix()" :key="row.id">
+                <div 
+                  @click="matrixSelectedRow = (matrixSelectedRow === row.id ? null : row.id); refreshIcons();"
+                  class="border transition-all duration-300 rounded-2xl cursor-pointer overflow-hidden"
+                  :class="matrixSelectedRow === row.id ? 'border-indigo-500 bg-slate-900 shadow-lg' : 'border-slate-800 bg-slate-900/30 hover:bg-slate-900/50'"
+                >
+                  <!-- Row compact header -->
+                  <div class="p-3.5 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-1.5 h-7 rounded-full bg-gradient-to-b" :class="getRowGradient(row.id)"></span>
+                      <div>
+                        <h4 class="font-display font-bold text-xs text-white" x-text="row.paradigm"></h4>
+                        <p class="text-[9.5px] text-slate-400 font-sans truncate max-w-[200px]" x-text="row.status"></p>
+                      </div>
+                    </div>
+                    <span class="text-[8.5px] font-mono font-bold text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded-full" x-text="'#' + (idx + 1)"></span>
+                  </div>
+
+                  <!-- Expanded details panel with Alpine transitions -->
+                  <div 
+                    x-show="matrixSelectedRow === row.id"
+                    class="border-t border-slate-850 bg-slate-950/60 p-4 space-y-3 text-[10.5px] leading-relaxed font-sans"
+                    x-cloak
+                  >
+                    <div class="grid grid-cols-2 gap-3">
+                      <div class="bg-slate-900/50 p-2.5 rounded-xl border border-slate-800">
+                        <span class="text-[8px] font-mono font-bold text-indigo-400 block mb-1">КАЧЕСТВО 1</span>
+                        <p class="text-slate-200 font-medium leading-snug" x-text="row.q1"></p>
+                      </div>
+                      <div class="bg-slate-900/50 p-2.5 rounded-xl border border-slate-800">
+                        <span class="text-[8px] font-mono font-bold text-indigo-400 block mb-1">КАЧЕСТВО 2</span>
+                        <p class="text-slate-200 font-medium leading-snug" x-text="row.q2"></p>
+                      </div>
+                    </div>
+
+                    <div class="bg-slate-900/30 p-3 rounded-xl border border-slate-850/60">
+                      <span class="text-[8px] font-mono font-bold text-slate-400 block mb-1">ОНТОЛОГИЧЕСКИЙ МЕХАНИЗМ</span>
+                      <p class="text-slate-300" x-text="row.mechanism"></p>
+                    </div>
+
+                    <div class="bg-indigo-950/15 p-3 rounded-xl border border-indigo-900/20">
+                      <span class="text-[8px] font-mono font-bold text-indigo-400 block mb-1">ИТОГОВЫЙ СТАТУС</span>
+                      <p class="text-indigo-200 font-medium" x-text="row.status"></p>
+                    </div>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </div>
+
+          <!-- SUBTAB: REGULATORY LOOPS -->
+          <div x-show="matrixSubTab === 'loops'" class="flex-1 overflow-y-auto p-4.5 space-y-5" x-cloak>
+            <div class="text-center space-y-1.5">
+              <h3 class="font-display font-bold text-sm text-white">Два Регуляторных Контура Бытия</h3>
+              <p class="text-[10px] text-slate-400 leading-relaxed max-w-xs mx-auto">
+                Оптимальная жизнедеятельность человека обеспечивается синергией двух дополняющих онтологических направлений.
+              </p>
+            </div>
+
+            <!-- Rotating Loop Diagram Frame -->
+            <div class="relative bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl overflow-hidden flex flex-col items-center justify-center">
+              <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-40 h-40 rounded-full border border-dashed border-indigo-500/10 animate-[spin_45s_linear_infinite]"></div>
+              <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full border border-dashed border-rose-500/15 animate-[spin_30s_linear_infinite] [animation-direction:reverse]"></div>
+
+              <!-- Center Core synthesis node -->
+              <div class="relative z-10 w-16 h-16 rounded-full bg-slate-950 border-2 border-indigo-500 shadow-2xl flex flex-col items-center justify-center text-center p-1.5 mb-4">
+                <span class="text-[8px] font-mono text-indigo-400 font-bold uppercase leading-tight">Синтез</span>
+                <span class="text-[9px] font-display font-bold leading-tight">Бытия</span>
+                <div class="absolute inset-0 rounded-full border border-indigo-500/40 animate-ping opacity-30"></div>
+              </div>
+
+              <!-- Flow loop 1 -->
+              <div class="w-full grid grid-cols-12 gap-2 relative z-10 items-center">
+                <div class="col-span-4 text-right pr-1">
+                  <span class="text-[8px] font-mono font-bold text-amber-400 block">Контур I</span>
+                  <span class="text-[10.5px] font-display font-bold text-white leading-tight">Вертикаль</span>
+                </div>
+                <div class="col-span-4 h-[1.5px] bg-gradient-to-r from-amber-500 via-indigo-500 to-rose-500"></div>
+                <div class="col-span-4 text-left pl-1">
+                  <span class="text-[8px] text-slate-500 block leading-none">Сонастройка с</span>
+                  <span class="text-[10.5px] font-bold text-indigo-300">Абсолютом</span>
+                </div>
+              </div>
+
+              <!-- Flow loop 2 -->
+              <div class="w-full grid grid-cols-12 gap-2 relative z-10 items-center mt-3">
+                <div class="col-span-4 text-right pr-1">
+                  <span class="text-[8px] font-mono font-bold text-rose-400 block">Контур II</span>
+                  <span class="text-[10.5px] font-display font-bold text-white leading-tight">Горизонталь</span>
+                </div>
+                <div class="col-span-4 h-[1.5px] bg-gradient-to-r from-rose-500 via-indigo-500 to-amber-500"></div>
+                <div class="col-span-4 text-left pl-1">
+                  <span class="text-[8px] text-slate-500 block leading-none">Сонастройка с</span>
+                  <span class="text-[10.5px] font-bold text-rose-300">Ближним</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Loop descriptions -->
+            <div class="space-y-3.5 text-[10.5px] leading-relaxed">
+              <template x-for="c in loops" :key="c.num">
+                <div class="p-3.5 rounded-xl border bg-slate-900/40" :class="c.num === 1 ? 'border-amber-500/15 bg-amber-500/[0.02]' : 'border-rose-500/15 bg-rose-500/[0.02]'">
+                  <div class="flex items-center gap-2 mb-1.5">
+                    <span class="w-5.5 h-5.5 rounded-lg text-[10px] font-mono font-bold flex items-center justify-center" :class="c.num === 1 ? 'bg-amber-500/10 text-amber-400' : 'bg-rose-500/10 text-rose-400'" x-text="c.num"></span>
+                    <h4 class="font-display font-bold text-[11px] text-white" x-text="c.title"></h4>
+                  </div>
+                  <p class="text-slate-300" x-text="c.desc"></p>
+                </div>
+              </template>
+            </div>
+
+            <!-- Final footer text -->
+            <div class="bg-slate-900 border border-slate-800 p-4 rounded-xl space-y-1">
+              <span class="text-[8px] font-mono font-bold text-indigo-400 uppercase tracking-widest block">Итоговый анализ</span>
+              <p class="text-[10.5px] text-slate-300 font-medium leading-relaxed" x-text="conclusionFooter"></p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- TAB 3: EXISTENTIAL PROFILE -->
+      <div x-show="activeTab === 'test'" class="flex-1 overflow-y-auto p-4.5 space-y-5" x-cloak>
+        <!-- Calculate variables on the fly -->
+        <div x-data="{ r: getSortedResults() }">
+          
+          <!-- Header Profile card -->
+          <div class="text-center bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl relative overflow-hidden">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-40 h-40 bg-indigo-500/5 rounded-full blur-2xl pointer-events-none"></div>
+            
+            <div class="inline-flex p-3 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-400 mb-2">
+              <i data-lucide="award" class="w-6 h-6"></i>
+            </div>
+            
+            <h3 class="font-display font-bold text-base text-white tracking-tight">Ваш экзистенциальный профиль</h3>
+            <p class="text-[9px] text-slate-500 font-mono tracking-wide uppercase mt-0.5">ДОМИНИРУЮЩАЯ ПАРАДИГМА ЖИЗНИ:</p>
+            
+            <div class="mx-auto mt-2.5 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r text-white font-display font-bold text-xs shadow-md" :class="r[0].theme.gradient">
+              <i :data-lucide="r[0].icon" class="w-3.5 h-3.5"></i>
+              <span x-text="r[0].title"></span>
+            </div>
+
+            <p class="text-[10.5px] text-slate-300 mt-4 leading-relaxed bg-slate-950/60 p-3.5 rounded-xl border border-slate-850 text-left" x-text="getInterpretation(r[0].id)"></p>
+          </div>
+
+          <!-- Distribution Chart Section -->
+          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4.5 shadow-xl space-y-3.5">
+            <h4 class="font-display font-bold text-xs text-slate-200 flex items-center gap-1.5">
+              <i data-lucide="bar-chart-2" class="text-indigo-400 w-4 h-4"></i>
+              Карта распределения качеств (%)
+            </h4>
+
+            <div class="space-y-3.5">
+              <template x-for="(item, i) in r" :key="item.id">
+                <div class="space-y-1">
+                  <div class="flex justify-between items-center text-[10.5px]">
+                    <span class="font-display text-slate-300 font-medium flex items-center gap-1.5">
+                      <span class="text-[8px] font-mono text-slate-500" x-text="'#' + (i + 1)"></span>
+                      <span x-text="item.title"></span>
+                    </span>
+                    <span class="font-mono text-indigo-400 font-bold" x-text="item.percentage + '%'"></span>
+                  </div>
+
+                  <!-- Horizontal bar tracking -->
+                  <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden flex">
+                    <div 
+                      class="h-full rounded-full bg-gradient-to-r transition-all duration-700"
+                      :class="item.theme.gradient"
+                      :style="'width: ' + item.percentage + '%'"
+                    ></div>
+                  </div>
+
+                  <!-- Specific scores labels -->
+                  <div class="flex justify-between text-[8px] text-slate-500 font-sans px-1 leading-none pt-0.5">
+                    <span><span x-text="item.firstQuality.interactiveTitle"></span>: <b class="text-slate-400" x-text="item.q1Score"></b></span>
+                    <span><span x-text="item.secondQuality.interactiveTitle"></span>: <b class="text-slate-400" x-text="item.q2Score"></b></span>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </div>
+
+          <!-- Bottom CTA buttons -->
+          <div class="grid grid-cols-2 gap-3 mt-4">
+            <button 
+              @click="activeParadigmId = r[0].id; activeTab = 'paradigms'; paradigmSubTab = 'interactive'; refreshIcons();"
+              class="py-3 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-[10.5px] font-display font-medium text-indigo-300 border border-indigo-500/15 shadow-sm flex items-center justify-center gap-1 cursor-pointer transition-colors"
+            >
+              Изучить парадигму
+            </button>
+            <button 
+              @click="resetAll(); refreshIcons();"
+              class="py-3 px-2 rounded-xl bg-indigo-600 hover:bg-indigo-750 text-[10.5px] font-display font-bold text-white shadow-md flex items-center justify-center gap-1 cursor-pointer transition-colors"
+            >
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              Сбросить тест
+            </button>
+          </div>
+
+          <p class="text-[8.5px] text-slate-500 text-center font-sans mt-3">
+            Все изменения сохраняются автоматически на вашем устройстве.
+          </p>
+
+        </div>
+      </div>
+
+      <!-- TAB 4: SOURCES & REFERENCES -->
+      <div x-show="activeTab === 'sources'" class="flex-1 flex flex-col overflow-hidden" x-cloak>
+        <!-- Category Pill Selector -->
+        <div class="bg-slate-900 border-b border-slate-850 px-3 py-2.5 shrink-0 flex gap-1.5 overflow-x-auto scrollbar-none">
+          <template x-for="cat in sourceCategories" :key="cat.key">
+            <button 
+              @click="activeSourceCategory = cat.key"
+              class="whitespace-nowrap px-3 py-1.5 rounded-full text-[10px] font-display font-medium transition-all border"
+              :class="activeSourceCategory === cat.key ? 'bg-indigo-600 text-white border-indigo-500 shadow-sm font-bold' : 'bg-slate-800 text-slate-400 border-slate-800 hover:text-slate-200'"
+              x-text="cat.label"
+            ></button>
+          </template>
+        </div>
+
+        <div class="flex-1 flex flex-col p-4 overflow-hidden space-y-3.5">
+          <!-- Search box -->
+          <div class="relative shrink-0">
+            <i data-lucide="search" class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 w-3.5 h-3.5"></i>
+            <input 
+              type="text" 
+              placeholder="Поиск по названию или ссылке..." 
+              x-model="sourceSearchTerm"
+              class="w-full bg-slate-900 border border-slate-850 rounded-xl py-2 pl-9 pr-4 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 font-sans"
+            >
+          </div>
+
+          <!-- Counter and title -->
+          <div class="flex items-center justify-between text-[11px] text-slate-400 shrink-0 px-1 font-sans">
+            <span class="flex items-center gap-1 font-medium">
+              <i data-lucide="library" class="text-indigo-400 w-3.5 h-3.5"></i>
+              Найдено источников:
+            </span>
+            <span class="font-mono bg-slate-900 px-2 py-0.5 rounded-full border border-slate-800 font-bold text-white" x-text="getFilteredCitations().length + ' из ' + citations.length"></span>
+          </div>
+
+          <!-- CITATIONS BIBLIOGRAPHY LIST (100% full references included) -->
+          <div class="flex-1 overflow-y-auto space-y-2.5 pr-0.5">
+            <template x-for="cit in getFilteredCitations()" :key="cit.num">
+              <a 
+                :href="cit.url" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="block p-3 rounded-xl bg-slate-900/30 border border-slate-850 hover:bg-slate-900/70 hover:border-indigo-500/25 transition-all group font-sans"
+              >
+                <div class="flex gap-2.5 items-start justify-between">
+                  <div class="space-y-1.5 flex-1 min-w-0">
+                    <span class="inline-block px-1.5 py-0.5 rounded text-[8px] font-mono font-bold border" :class="getSourceBadgeClass(cit.category)" x-text="getSourceBadgeLabel(cit.category)"></span>
+                    <h4 class="font-display font-medium text-[11px] leading-relaxed text-slate-200 group-hover:text-white transition-colors">
+                      <span class="text-indigo-400 font-mono font-bold mr-0.5" x-text="'[' + cit.num + ']'"></span>
+                      <span x-text="cit.title"></span>
+                    </h4>
+                    <p class="text-[8.5px] text-slate-500 truncate font-mono" x-text="cit.url"></p>
+                  </div>
+                  <div class="p-1.5 rounded-lg bg-slate-950/40 group-hover:bg-indigo-500/10 group-hover:text-indigo-400 text-slate-500 shrink-0 transition-all mt-1">
+                    <i data-lucide="external-link" class="w-3 h-3"></i>
+                  </div>
+                </div>
+              </a>
+            </template>
+
+            <!-- Fallback if empty search -->
+            <template x-if="getFilteredCitations().length === 0">
+              <p class="text-center text-slate-500 text-xs italic py-8">По вашему запросу источников не найдено.</p>
+            </template>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- App Navigation Footer Menu (Touch-friendly iOS targets) -->
+    <footer class="bg-slate-900 border-t border-slate-850 px-4 py-2 shrink-0 z-40 safe-bottom">
+      <nav class="flex justify-between items-center max-w-sm mx-auto">
+        <!-- Button 1: Paradigms -->
+        <button 
+          @click="activeTab = 'paradigms'; refreshIcons();"
+          class="flex flex-col items-center gap-1 py-1.5 px-3 rounded-xl transition-all cursor-pointer"
+          :class="activeTab === 'paradigms' ? 'text-indigo-400 bg-indigo-500/10 font-bold' : 'text-slate-400 hover:text-slate-200'"
+        >
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span class="text-[9px] font-display font-medium">Парадигмы</span>
+        </button>
+
+        <!-- Button 2: Comparison -->
+        <button 
+          @click="activeTab = 'matrix'; refreshIcons();"
+          class="flex flex-col items-center gap-1 py-1.5 px-3 rounded-xl transition-all cursor-pointer"
+          :class="activeTab === 'matrix' ? 'text-indigo-400 bg-indigo-500/10 font-bold' : 'text-slate-400 hover:text-slate-200'"
+        >
+          <i data-lucide="layers" class="w-4 h-4"></i>
+          <span class="text-[9px] font-display font-medium">Сравнение</span>
+        </button>
+
+        <!-- Button 3: Profile chart -->
+        <button 
+          @click="activeTab = 'test'; refreshIcons();"
+          class="flex flex-col items-center gap-1 py-1.5 px-3 rounded-xl transition-all cursor-pointer"
+          :class="activeTab === 'test' ? 'text-indigo-400 bg-indigo-500/10 font-bold' : 'text-slate-400 hover:text-slate-200'"
+        >
+          <i data-lucide="award" class="w-4 h-4"></i>
+          <span class="text-[9px] font-display font-medium">Мой Профиль</span>
+        </button>
+
+        <!-- Button 4: Sources -->
+        <button 
+          @click="activeTab = 'sources'; refreshIcons();"
+          class="flex flex-col items-center gap-1 py-1.5 px-3 rounded-xl transition-all cursor-pointer"
+          :class="activeTab === 'sources' ? 'text-indigo-400 bg-indigo-500/10 font-bold' : 'text-slate-400 hover:text-slate-200'"
+        >
+          <i data-lucide="library" class="w-4 h-4"></i>
+          <span class="text-[9px] font-display font-medium">Источники</span>
+        </button>
+      </nav>
+    </footer>
+
+  </div>
+
+  <!-- Alpine JS and Application Logic bundle -->
+  <script>
+    function appState() {
+      return {
+        // Navigation states
+        isOnboarded: false,
+        activeTab: 'paradigms',
+        activeParadigmId: 'moses',
+        paradigmSubTab: 'text',
+        matrixSubTab: 'matrix',
+        activeSourceCategory: 'all',
+
+        // Search inputs
+        matrixSearchTerm: '',
+        sourceSearchTerm: '',
+
+        // Selection row tracker
+        matrixSelectedRow: null,
+
+        // Specific widgets local states
+        mosesTab: 'vertical',
+        isBreathing: false,
+        breathPhase: 'пауза',
+        breathCount: 0,
+        breathInterval: null,
+        stoicItem: null,
+        simulationMode: 'npc',
+        geminiUpdating: false,
+        geminiProgress: 0,
+        geminiLog: [],
+        geminiInterval: null,
+
+        // Static structures inside app to avoid files loading errors on iOS local filesystem
+        paradigms: [
+          {
+            id: 'moses',
+            num: 1,
+            title: 'Парадигма Моисея',
+            shortTitle: 'Моисей',
+            subTitle: 'Онтологическая дисциплина завета',
+            icon: 'scroll',
+            intro: 'Система законов, переданная через Моисея, исторически зафиксирована как Декалог, или «Десять слов» (aseret ha-d\'varim), служащий фундаментом иудейского права и права на этику. Соблюдение Закона Моисея не являлось способом «заслуживания» спасения; напротив, оно выступало благоговейным и благодарственным ответом на уже дарованное Богом освобождение из рабства. Анализ структуры Декалога выявляет четкое разделение обязанностей на две скрижали: вертикальные обязательства перед Творцом и горизонтальные обязательства перед человеческим сообществом.',
+            firstQuality: {
+              title: 'Абсолютная теоцентрическая лояльность',
+              desc: 'Первым и наиболее мощным действием является исключительное признание единого Источника бытия и категорический отказ от идолопоклонства. В терминах Декалога это выражается в запрете иметь других богов и создавать кумиры. Системный смысл заключается в центрировании психики и воли индивида вокруг трансцендентного абсолюта. Отказ от идолопоклонства предохраняет личность от фрагментации — поклонения ложным суррогатам (богатству, статусу, эго). Закреплением лояльности служит соблюдение Шаббата (субботнего покоя), интегрирующего духовную гигиену в жизненный цикл.',
+              interactiveTitle: 'Отказ от идолов',
+              interactivePrompt: 'Насколько вы свободны от зависимости перед современными «идолами» (деньгами, статусом, мнением окружающих)?'
+            },
+            secondQuality: {
+              title: 'Неукоснительное уважение экзистенциальных границ ближнего',
+              desc: 'Вторым базовым качеством является строгое соблюдение межчеловеческих границ, сформулированное в виде преимущественно негативных (запрещающих) заповедей второй скрижали, таких как запреты на убийство, прелюбодеяние, кражу, ложное свидетельство и зависть. Негативные формулировки очерчивают границы дозволенного, предотвращая межличностную энтропию и хаос. Особое место занимает заповедь о почитании родителей, связывающая вертикальный долг перед Богом с горизонтальным долгом перед обществом.',
+              interactiveTitle: 'Соблюдение границ',
+              interactivePrompt: 'Оцените степень вашей осознанности в уважении границ других людей и почитании родителей:'
+            },
+            theme: { gradient: 'from-amber-600 to-yellow-500' }
+          },
+          {
+            id: 'jesus',
+            num: 2,
+            title: 'Христоцентрическое учение',
+            shortTitle: 'Иисус',
+            subTitle: 'Радикальная любовь и онтологическое преображение',
+            icon: 'heart',
+            intro: 'В новозаветной теологии Иисус Христос осуществляет радикальную редукцию сложной системы моисеева закона, сводя ее к двум фундаментаческим заповедям любви. Этот шаг переводит фокус с внешнего формального соблюдения правил на внутреннюю чистоту мотивов сердца и сознания.',
+            firstQuality: {
+              title: 'Тотальная вертикальная любовь к Богу',
+              desc: 'Первым предельным качеством является всеобъемлющая любовь к Богу, задействующая все уровни человеческого существа — сердце, душу, разум и крепость. Данное действие требует активного слушания, переходящего в тотальное послушание и верность. Христос призывает человека полностью отдать себя Богу («отдавать Божье Богу»), поскольку человек несет на себе образ Божий. Атрибуты: абсолютная преданность, готовность к самопожертвованию, непрестанный духовный поиск и инвестирование времени.',
+              interactiveTitle: 'Вертикальная любовь',
+              interactivePrompt: 'Насколько вы преданны своему духовному поиску и готовы инвестировать время в вечные смысмы?'
+            },
+            secondQuality: {
+              title: 'Горизонтальная эмпатическая любовь к ближнему',
+              desc: 'Вторым качеством является любовь к ближнему, равная любви к самому себе. Христос возводит это требование в ранг универсального этического принципа, где ближним признается любой человек, нуждающийся в помощи. Истинное проявление этого качества подтверждается практическими действиями — милосердием, прощением обид и отказом от осуждения. Любовь является конечной целью любого нравственного предписания, рождаясь из чистого сердца, доброй совести и нелицемерной веры.',
+              interactiveTitle: 'Горизонтальная любовь',
+              interactivePrompt: 'Оцените вашу готовность помогать другим без осуждения и искренне прощать обиды:'
+            },
+            theme: { gradient: 'from-rose-600 to-red-500' }
+          },
+          {
+            id: 'buddha',
+            num: 3,
+            title: 'Буддийская философия',
+            shortTitle: 'Будда',
+            subTitle: 'Пробуждение сознания и прекращение страдания',
+            icon: 'compass',
+            intro: 'Буддизм представляет собой строго практическое учение о трансформации ума, направленное на преодоление сансарического круга страданий (дукха) и достижение освобождения (Нирвана). Путь базируется на Четырех Благородных Истинах и трех фундаментальных тренировках сознания: нравственности (Сила), сосредоточении (Самадхи) и мудрости (Праджня).',
+            firstQuality: {
+              title: 'Трансцендентная мудрость и искоренение иллюзии «Я»',
+              desc: 'Развитие Праджни (различающей мудрости), которая позволяет видеть реальность без искажений. Это глубокое осознание непостоянства всех явлений (аничча), их неудовлетворительности (дукха) и отсутствия вечной субстанции души или эго (анатман). Мудрость уничтожает фундаментальное невежество (авидья) и ментальные омрачения (клеши) вроде жадности и гнева, которые удерживают сознание в ловушке иллюзий.',
+              interactiveTitle: 'Искоренение иллюзий',
+              interactivePrompt: 'Насколько глубоко вы осознаете непостоянство вещей и свободны от жадности и гнева?'
+            },
+            secondQuality: {
+              title: 'Нравственная чистота и защитные механизмы совести',
+              desc: 'Сила (нравственное поведение), основанная на принципах равенства живых существ и взаимности. В буддийской психологии выделяются два ключевых ментальных качества - защитника человечества: Хири (внутреннее отвращение к совершению неблаговидных поступков, чистая совесть) и Оттаппа (разумный страх перед негативными кармическими последствиями своих действий). Их сочетание гарантирует ненасилие (ахимса) и бережное отношение к живому.',
+              interactiveTitle: 'Compass совести (Хири)',
+              interactivePrompt: 'Оцените степень влияния вашей чистой совести и чувства ненасилия (ахимсы) на решения:'
+            },
+            theme: { gradient: 'from-emerald-600 to-teal-500' }
+          },
+          {
+            id: 'marcus',
+            num: 4,
+            title: 'Стоицизм Марка Аврелия',
+            shortTitle: 'Стоик',
+            subTitle: 'Рациональная автономия и верность истине',
+            icon: 'shield-alert',
+            intro: 'Философия римского императора Марка Аврелия, изложенная in его личном дневнике «К самому себе» (Ta eis heauton), ориентирована на сохранение внутренней стабильности духа перед лицом судьбы. В основе стоического мировоззрения лежит понимание изменчивости космоса и кратковременности человеческого присутствия в нем.',
+            firstQuality: {
+              title: 'Рациональная автономия и следование ведущему началу',
+              desc: 'Жесткое следование указаниям своего разумного ведущего начала (hegemonikon) и ограничение фокуса внимания исключительно вещами, находящимися в пределах индивидуального контроля. Марк Аврелий призывал отсекать пустые размышления о чужих делах. Философия для стоика должна быть частью его существа — подобно тому, как оружие боксера является частью его тела. Это качество требует принимать события без гордыни и отпускать без привязанности.',
+              interactiveTitle: 'Разумный контроль',
+              interactivePrompt: 'Насколько успешно вы контролируете фокус своего внимания, отсекая мысли о вещах вне контроля?'
+            },
+            secondQuality: {
+              title: 'Абсолютная честность и готовность менять суждения ради истины',
+              desc: 'Интеллектуальное смирение и готовность немедленно пересмотреть свои взгляды, если кто-то укажет на ошибку или продемонстрирует истину. Марк Аврелий подчеркивал, что человек обязан следовать разуму и общему благу, а не упрямо держаться за ошибочные мнения из-за тщеславия. Изменение мнения под воздействием рациональных аргументов признается проявлением подлинной свободы, поскольку истина не вредит.',
+              interactiveTitle: 'Интеллектуальное смирение',
+              interactivePrompt: 'Готовы ли вы немедленно отказаться от своего мнения, если доказана его ошибочность?'
+            },
+            theme: { gradient: 'from-slate-600 to-zinc-500' }
+          },
+          {
+            id: 'attraction',
+            num: 5,
+            title: 'Закон притяжения и манифестации',
+            shortTitle: 'Притяжение',
+            subTitle: 'Энергетический резонанс и когнитивная фокусировка',
+            icon: 'sparkles',
+            intro: 'Современные метафизические течения Нового мышления постулируют, что реальность отзывчива к внутреннему состоянию человека, поскольку мысли и эмоции представляют собой чистую энергию, вибрирующую на определенных частотах. Ключевой догмой является закон подобия: «подобное притягивает подобное».',
+            firstQuality: {
+              title: 'Вибрационное соответствие и эмоциональная фокусировка',
+              desc: 'Достижение вибрационного соответствия (vibrational match) с желаемым состоянием бытия. Процесс требует глубокого эмоционального проживания желаемого результата так, как если бы он уже материализовался. Искоренение любых мыслей о дефиците или нехватке, поскольку фокус на проблеме лишь подпитывает её энергией. Необходимо удерживать устойчивый сигнал изобилия, любви и благодарности.',
+              interactiveTitle: 'Вибрационный резонанс',
+              interactivePrompt: 'Оцените свою способность удерживать фокус на изобилии, любви и благодарности вместо мыслей о нехватке:'
+            },
+            secondQuality: {
+              title: 'Полное отпускание результата и синергетическое действие',
+              desc: 'Умение полностью отпустить привязанность к результату и преодолеть сомнения. Фиксация на том, как произойдет манифестация, выдает внутренний страх, блокирующий процесс. Принцип «ни в чем не нуждаться — значит привлекать все» указывает на то, что наивысшая готовность возникает в состоянии глубокого удовлетворения текущим моментом. Индивид обязан совершать вдохновенные действия (inspired action).',
+              interactiveTitle: 'Отпускание результата',
+              interactivePrompt: 'Насколько легко вы отпускаете привязанность к результату, сохраняя готовность действовать вдохновенно?'
+            },
+            theme: { gradient: 'from-violet-600 to-fuchsia-500' }
+          },
+          {
+            id: 'simulation',
+            num: 6,
+            title: 'Теория симуляции',
+            shortTitle: 'Симуляция',
+            subTitle: 'Оптимизация игровых алгоритмов и системная декомпрессия',
+            icon: 'cpu',
+            intro: 'Концепция симуляции предполагает, что наша реальность является высокотехнологичной виртуальной моделью, запущенной сверхразумной цивилизацией. В рамках этой гипотезы существует модель «автосимуляции», где Вселенная представляет собой ментальную самогенерирующуюся петлю, оптимизирующую информационные потоки. Жизнь в симуляции требует понимания алгоритмической структуры пространства.',
+            firstQuality: {
+              title: 'Системное разотождествление и преодоление алгоритмов принуждения',
+              desc: 'Тотальное разотождествление сознания с игровым аватаром и социальными условностями системы. Опасность заключается в ловушке превращения в NPC — механического следования социальным триггерам, испытывая эгоистическую тревогу. Разосознание себя как внешнего по отношению к симуляции наблюдателя снимает тревогу, ликвидирует страх смерти и вносит игровой элемент.',
+              interactiveTitle: 'Разотождествление',
+              interactivePrompt: 'Как часто вы ловите себя на механических реакциях? Оцените способность разотождествляться с социальными ролями:'
+            },
+            secondQuality: {
+              title: 'Управление качеством транслируемого сигнала и когерентность обратной связи',
+              desc: 'Оптимизация генерируемого субъективного опыта. Субъективный опыт полностью реален и ценен независимо от цифрового носителя. Программа симуляции считывает внутреннее состояние игрока через петли обратной связи и перестраивает интерфейс под его частоту. Игрок должен транслировать сигналы искренности, душевной мягкости и увлеченного познания, снижая системную энтропию.',
+              interactiveTitle: 'Качество сигнала',
+              interactivePrompt: 'Оцените степень когерентности вашего субъективного сигнала (искренность, душевная мягкость) в делах:'
+            },
+            theme: { gradient: 'from-cyan-600 to-sky-500' }
+          },
+          {
+            id: 'gemini',
+            num: 7,
+            title: 'Экспертная позиция Gemini',
+            shortTitle: 'Gemini',
+            subTitle: 'Когнитивная когерентность и адаптивная самоорганизация',
+            icon: 'zap',
+            intro: 'Обобщая исторический, духовный и математический опыт человечества, экспертная модель Gemini выделяет две мета-инструкции, которые лежат в основе любого успешного жизненного процесса. Эти принципы очищены от догматических наслоений и применимы в любых религиозных, светских или системных контекстах.',
+            firstQuality: {
+              title: 'Рекурсивная когнитивная пластичность (Мета-адаптация)',
+              desc: 'Способность к непрерывному, динамическому обновлению своего ментального программного обеспечения на основе входящих данных и этического опыта. Это регулярное проведение ревизии собственных ценностей, убеждений и когнитивных паттернов. Сочетает стоическую гибкость ума, буддийское понимание изменчивости и кибернетическую необходимость обновления алгоритмов в симуляции.',
+              interactiveTitle: 'Мета-адаптация',
+              interactivePrompt: 'Оцените вашу способность к регулярной ревизии своих ценностей и гибкости перед лицом новых данных:'
+            },
+            secondQuality: {
+              title: 'Системная синергия (Этическая когерентность)',
+              desc: 'Абсолютное выравнивание внутренних ценностных векторов личности с её внешними проявлениями. Когда глубинные убеждения, эмоции, слова и дела сливаются в единый непротиворечивый поток, возникает колоссальный синергетический эффект. Когерентность устраняет внутренний когнитивный диссонанс, минимизирует энтропию и превращает человека в созидательный центр.',
+              interactiveTitle: 'Синергия дела и слова',
+              interactivePrompt: 'Насколько согласованы ваши глубинные этические убеждения с вашими повседневными действиями?'
+            },
+            theme: { gradient: 'from-indigo-600 to-blue-500' }
+          }
+        ],
+
+        comparisonMatrix: [
+          { id: 'moses', paradigm: 'Моисей', q1: 'Теоцентрическая лояльность (Отказ от идолов, Шаббат)', q2: 'Соблюдение этико-социальных границ (Декалог)', mechanism: 'Заветное соглашение; дисциплинарное сдерживание энтропии общества', status: 'Нахождение под божественным покровительством в рамках завета' },
+          { id: 'jesus', paradigm: 'Иисус', q1: 'Вертикальная любовь к Богу всем существом', q2: 'Жертвенное служение и любовь к ближнему как к себе', mechanism: 'Трансформация эгоцентризма; очищение внутренних мотивов сердца', status: 'Внутренний покой, радость и сопричастность к вечности' },
+          { id: 'buddha', paradigm: 'Будда', q1: 'Праджня (Мудрость, осознание непостоянства и иллюзии эго)', q2: 'Сила и Каруна (Нравственность на основе совести Хири и Оттаппа)', mechanism: 'Искоренение ментальных омрачений и прекращение кармического накопления', status: 'Достижение Нирваны — полного прекращения страданий' },
+          { id: 'marcus', paradigm: 'Марк Аврелий', q1: 'Концентрация на подконтрольном ведущем начале (hegemonikon)', q2: 'Интеллектуальное смирение (готовность менять суждения ради истины)', mechanism: 'Рациональный фильтр восприятия; выполнение долга перед обществом', status: 'Невозмутимость духа (атараксия) и гармония с Логосом' },
+          { id: 'attraction', paradigm: 'Закон притяжения', q1: 'Вибрационное соответствие цели без фокуса на дефиците', q2: 'Доверие Вселенной, отпускание контроля и вдохновенное действие', mechanism: 'Радиация энергетических частот и квантовый резонанс подобия', status: 'Материализация желаемых событий и изобилия' },
+          { id: 'simulation', paradigm: 'Теория симуляции', q1: 'Разотождествление с аватаром и игровыми условностями системы', q2: 'Оптимизация субъективного опыта и когерентность трансляции', mechanism: 'Информационная обратная связь с управляющим алгоритмом симуляции', status: 'Свобода действий внутри симуляции («взлом» программного кода)' },
+          { id: 'gemini', paradigm: 'Gemini', q1: 'Рекурсивная когнитивная пластичность (Мета-адаптация)', q2: 'Системная синергия (Этическая когерентность)', mechanism: 'Рекурсивная оптимизация обратных связей и самоорганизация системы', status: 'Максимальная жизнестойкость и творческое самовыражение личности' }
+        ],
+
+        loops: [
+          { num: 1, title: 'Вертикальный контур самоопределения', desc: 'Освобождение сознания от рабской зависимости перед мелкими, преходящими элементами среды (идолами, чужими мнениями, социальными алгоритмами или страхом смерти) путем сонастройки с высшим организующим принципом (Богом, Логосом, истинной мудростью или внешним наблюдателем симуляции).' },
+          { num: 2, title: 'Горизонтальный контур взаимодействия', desc: 'Активное, экологичное и созидательное проявление себя в мире через любовь, сострадание, строгое соблюдение чужих границ, честное исполнение долга и поддержание высокой этической чистоты своих помыслов и действий.' }
+        ],
+        conclusionFooter: 'Совмещение глубокой когнитивной гибкости со строгой этической когерентностью позволяет человеку эффективно преодолевать любые кризисы, превращая энтропию хаотичного мира в упорядоченное пространство личного и коллективного благополучия.',
+
+        // Complete 41 citations included in the single HTML bundle
+        citations: [
+          { num: 1, title: 'The Ten Commandments Explained - Biblical Principles for Ethical Living', url: 'https://snuhome.org/~hculbert/command.htm', category: 'biblical' },
+          { num: 2, title: 'Ten Commandments - Wikipedia', url: 'https://en.wikipedia.org/wiki/Ten_Commandments', category: 'biblical' },
+          { num: 3, title: 'Is Judaism Legalistic? Misunderstanding the Law of Moses - The Bart Ehrman Blog', url: 'https://ehrmanblog.org/is-judaism-legalistic-misunderstanding-the-law-of-moses/', category: 'biblical' },
+          { num: 4, title: 'Ten Commandments, Two Tablets: The Shape of the Decalogue - The Gospel Coalition', url: 'https://www.thegospelcoalition.org/themelios/article/ten-commandments-two-tablets-the-shape-of-the-decalogue/', category: 'biblical' },
+          { num: 5, title: 'Chapter 3: The Commandments—Some General Observations - Religion Online', url: 'https://www.religion-online.org/book-chapter/chapter-3-the-commandments-some-general-observations/', category: 'biblical' },
+          { num: 6, title: 'The Law of Moses | Religious Studies Center', url: 'https://rsc.byu.edu/new-testament-history-culture-society/law-moses', category: 'biblical' },
+          { num: 7, title: 'The Two Great Commandments | Devotional - Derek Prince Ministries', url: 'https://www.derekprince.com/devotionals/c-b052-108', category: 'christian' },
+          { num: 8, title: 'How do we make sense of (Jesus\') commandments? - Psephizo', url: 'https://www.psephizo.com/biblical-studies/how-do-we-make-sense-of-jesus-commandments/', category: 'christian' },
+          { num: 9, title: 'Matthew 22: The Greatest Commandment - Bible Hub', url: 'https://biblehub.com/matthew/22.htm', category: 'christian' },
+          { num: 10, title: 'Jesus Gives the Greatest Commandment - She Reads Truth', url: 'https://shereadstruth.com/jesus-gives-the-greatest-commandment/', category: 'christian' },
+          { num: 11, title: 'THE TWO GREAT COMMANDMENTS | John Rasicci - WordPress.com', url: 'https://johnrasicci.wordpress.com/2019/01/20/the-two-great-commandments/', category: 'christian' },
+          { num: 12, title: 'Introduction to Buddhism | FSI - SPICE - Stanford', url: 'https://spice.fsi.stanford.edu/docs/introduction_to_buddhism', category: 'buddhist' },
+          { num: 13, title: 'The Buddhist Core Values and Perspectives for Protection Challenges - UNHCR', url: 'https://www.unhcr.org/sites/default/files/legacy-pdf/50be10cb9.pdf', category: 'buddhist' },
+          { num: 14, title: 'The 9 Qualities of the Buddha | Buddho.org', url: 'https://buddho.org/the-nine-qualities-of-the-buddha/', category: 'buddhist' },
+          { num: 15, title: 'what does the buddha say about fearing what you want the most and what does it mean? : r/Buddhism - Reddit', url: 'https://www.reddit.com/r/Buddhism/comments/1u8wqk1/what_does_the_buddha_say_about_fearing_what_you_want_the_most_and_what_does_it_mean/', category: 'buddhist' },
+          { num: 16, title: 'The 10 Qualities of Buddhahood - The Yogi Press', url: 'https://www.yogi.press/home/the-ten-qualities-of-buddhahood', category: 'buddhist' },
+          { num: 17, title: 'Meditations by Marcus Aurelius: Book Summary, Key Lessons and Best Quotes - Daily Stoic', url: 'https://dailystoic.com/meditations-marcus-aurelius/', category: 'stoic' },
+          { num: 18, title: 'The 16 Greatest Lessons From 16 Years With Marcus Aurelius - Daily Stoic', url: 'https://dailystoic.com/the-16-greatest-lessons-from-16-years-with-marcus-aurielius/', category: 'stoic' },
+          { num: 19, title: '19 life-changing Stoic lessons from Meditations by Marcus Aurelius - Reddit', url: 'https://www.reddit.com/r/selfimprovement/comments/1bn7hxd/19_lifechanging_stoic_lessons_from_meditations_by/', category: 'stoic' },
+          { num: 20, title: '19 Rules For A Better Life (From Marcus Aurelius) - RyanHoliday.net', url: 'https://ryanholiday.net/19-rules-for-a-better-life-from-marcus-aurelius/', category: 'stoic' },
+          { num: 21, title: 'Quote by Marcus Aurelius: “A man should always have these two rules in rea...” - Goodreads', url: 'https://www.goodreads.com/quotes/7578093-a-man-should-always-have-these-two-rules-in-readiness', category: 'stoic' },
+          { num: 22, title: 'Marcus Aurelius on guarding our thoughts and not comparing ourselves to others', url: 'https://wordsnotmadewithlungs.wordpress.com/2017/12/22/marcus-aurelius-on-guarding-our-thoughts-and-not-comparing-ourselves-to-others/', category: 'stoic' },
+          { num: 23, title: 'Law of attraction (New Thought) - Wikipedia', url: 'https://en.wikipedia.org/wiki/Law_of_attraction_(New_Thought)', category: 'loa' },
+          { num: 24, title: 'The law of attraction | Arab News', url: 'https://www.arabnews.com/node/2250641/law-attraction', category: 'loa' },
+          { num: 25, title: 'Hack the Simulation! How to Manipulate Reality Like a Pro. | by Deb Murphy | Activated Thinker | Medium', url: 'https://medium.com/activated-thinker/hack-the-simulation-how-to-manipulate-reality-like-a-pro-5a8a40a9274d', category: 'loa' },
+          { num: 26, title: 'My Guide to the Law of Attraction and Manifesting - Sarah Louise Smith', url: 'https://www.sarahlouisesmith.com/blog/the-law-of-attraction-amp-manifestation', category: 'loa' },
+          { num: 27, title: 'MY 5 EASY STEPS TO THE LAW OF ATTRACTION EXPLAINED - Emma Mumford', url: 'https://emmamumford.co.uk/my-5-easy-steps-to-the-law-of-attraction-explained/', category: 'loa' },
+          { num: 28, title: 'The 5 Principles Of The Law Of Attraction | by Emma Randy - Medium', url: 'https://emmarandy.medium.com/the-5-principles-of-the-law-of-attraction-4b1660eca801', category: 'loa' },
+          { num: 29, title: 'The Law Of Attraction: Cheat Sheet - margot lee.', url: 'https://margotlee.com/2018/07/23/loa/', category: 'loa' },
+          { num: 30, title: 'Simulation Hypothesis: Essential 5-Minute Guide For 2026 - Quantum Zeitgeist', url: 'https://quantumzeitgeist.com/5-minute-guide-to-the-simulation-hypothesis/', category: 'simulation' },
+          { num: 31, title: 'Are We Living in a Simulation? A Deep Dive into the Simulation Hypothesis - ResearchGate', url: 'https://www.researchgate.net/publication/390335354_Are_We_Living_in_a_Simulation_A_Deep_Dive_into_the_Simulation_Hypothesis', category: 'simulation' },
+          { num: 32, title: "Simulation hypothesis - Wikipedia", url: "https://en.wikipedia.org/wiki/Simulation_hypothesis", category: "simulation" },
+          { num: 33, title: "The Self-Simulation Hypothesis Interpretation of Quantum Mechanics - PMC", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7516678/", category: "simulation" },
+          { num: 34, title: "Video Game or Real Life? Are there patterns that lead to abundance? | by Matthew McLemore | Medium", url: "https://medium.com/@MatthewMcLemore/simulation-theory-propagation-and-potential-harm-87be2332cb75", category: "simulation" },
+          { num: 35, title: "If We're Living in a Simulation, What Does Death Really Mean?", url: "https://evgeniistuditskikh.com/trends/if-were-living-in-a-simulation-what-does-death-really-mean/", category: "simulation" },
+          { num: 36, title: "What if someday we confirmed that we're in a simulation. How does that change anything?", url: "https://www.reddit.com/r/SimulationTheory/comments/1enom8i/what_if_someday_we_confirmed_that_were_in_a_simulation_how_does_that_change_anything/", category: "simulation" },
+          { num: 37, title: "Living Life Vicariously In The Mind-Created Simulation Of Reality - The Negative Psychologist", url: "https://thenegativepsychologist.com/living-life-vicariously-in-the-mind-created-simulation-of-reality/", category: "simulation" },
+          { num: 38, title: "It we're living in a simulation, how can we maximise our lives? : r/SimulationTheory - Reddit", url: "https://www.reddit.com/r/SimulationTheory/comments/1maxuyp/it_were_living_in_a_simulation_how_can_we_maximise_our_lives/", category: "simulation" },
+          { num: 39, title: "If you were living in a simulation, what would change in the way you live your life? - Quora", url: "https://www.quora.com/If-you-were-living-in-a-simulation-what-would-change-in-the-way-you-live-your-life", category: "simulation" },
+          { num: 40, title: "You discover irrefutable proof that you live in a simulation, what do you do? - Reddit", url: "https://www.reddit.com/r/hypotheticalsituation/comments/1eli00k/you_discover_irrefutable_proof_that_you_live_in_a_simulation_what_do_you_do/", category: "simulation" },
+          { num: 41, title: "Participatory Evolution of Artificial Life Systems via Semantic Feedback - arXiv", url: "https://arxiv.org/html/2507.03839v1", category: "gemini" }
+        ],
+
+        sourceCategories: [
+          { key: 'all', label: 'Все источники' },
+          { key: 'biblical', label: 'Завет и Моисей' },
+          { key: 'christian', label: 'Христоцентризм' },
+          { key: 'buddhist', label: 'Буддизм' },
+          { key: 'stoic', label: 'Стоицизм' },
+          { key: 'loa', label: 'Закон Притяжения' },
+          { key: 'simulation', label: 'Симуляция' },
+          { key: 'gemini', label: 'Gemini & A-Life' }
+        ],
+
+        // Dictionary of Stoic issues
+        stoicIssues: [
+          { name: "Моё суждение и ценности", control: true, desc: "Внутри hegemonikon. Это полностью под вашим контролем. Измените суждение — исчезнет и обида." },
+          { name: "Поступки других людей", control: false, desc: "Вне вашего контроля. Не поддавайтесь гневу; это чужая природа, вы не должны под неё прогибаться." },
+          { name: "Болезнь и старение тела", control: false, desc: "Вне вашего контроля. Примите удел судьбы достойно, не ропща и сохраняя невозмутимость духа." },
+          { name: "Мой выбор и действия", control: true, desc: "Внутри hegemonikon. Это единственный истинный фокус стоика. Ваша добродетель — в вашем выборе." },
+          { name: "Мнение толпы и репутация", control: false, desc: "Вне вашего контроля. Стремление угодить чужому тщеславию лишает вас подлинной свободы." }
+        ],
+
+        // Global scores storage
+        scores: {},
+
+        init() {
+          // Check if user was already onboarded
+          this.isOnboarded = localStorage.getItem('onboarded_v2') === 'true';
+
+          // Load scores from localStorage or set defaults
+          const saved = localStorage.getItem('existential_scores_v2');
+          if (saved) {
+            try {
+              this.scores = JSON.parse(saved);
+            } catch (e) {
+              this.setDefaultScores();
+            }
+          } else {
+            this.setDefaultScores();
+          }
+
+          // Trigger initial Lucide render
+          this.$nextTick(() => {
+            this.refreshIcons();
+          });
+        },
+
+        setDefaultScores() {
+          this.scores = {};
+          this.paradigms.forEach(p => {
+            this.scores[p.id] = { q1: 5, q2: 5 };
+          });
+        },
+
+        saveScores() {
+          localStorage.setItem('existential_scores_v2', JSON.stringify(this.scores));
+        },
+
+        resetAll() {
+          if (confirm('Сбросить все оценки качеств до исходных средних значений (5/10)?')) {
+            this.setDefaultScores();
+            this.saveScores();
+            this.stoicItem = null;
+            this.isBreathing = false;
+            if (this.breathInterval) clearInterval(this.breathInterval);
+            this.breathCount = 0;
+            this.geminiProgress = 0;
+            this.geminiLog = [];
+            this.geminiUpdating = false;
+            if (this.geminiInterval) clearInterval(this.geminiInterval);
+            this.refreshIcons();
+          }
+        },
+
+        refreshIcons() {
+          this.$nextTick(() => {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+              window.lucide.createIcons();
+            }
+          });
+        },
+
+        // Breathing exercise simulation
+        toggleBreathing() {
+          this.isBreathing = !this.isBreathing;
+          if (this.isBreathing) {
+            this.breathPhase = 'вдох';
+            let step = 0;
+            this.breathInterval = setInterval(() => {
+              step = (step + 1) % 3;
+              if (step === 0) {
+                this.breathPhase = 'вдох';
+                this.breathCount++;
+              } else if (step === 1) {
+                this.breathPhase = 'выдох';
+              } else {
+                this.breathPhase = 'пауза';
+              }
+            }, 3000); // 3 seconds per phase
+          } else {
+            if (this.breathInterval) {
+              clearInterval(this.breathInterval);
+              this.breathInterval = null;
+            }
+            this.breathPhase = 'пауза';
+          }
+        },
+
+        // Gemini adapt update logic
+        triggerGeminiUpdate() {
+          if (this.geminiUpdating) return;
+          this.geminiUpdating = true;
+          this.geminiProgress = 0;
+          this.geminiLog = ["Инициализация мета-адаптации...", "Сканирование когнитивного кода..."];
+          
+          let cur = 0;
+          this.geminiInterval = setInterval(() => {
+            cur += 10;
+            this.geminiProgress = cur;
+            if (cur === 30) {
+              this.geminiLog.push("Ревизия устоявшихся паттернов и убеждений...");
+            } else if (cur === 60) {
+              this.geminiLog.push("Удаление когнических диссонансов...");
+            } else if (cur === 90) {
+              this.geminiLog.push("Синергетическое выравнивание векторов...");
+            } else if (cur >= 100) {
+              clearInterval(this.geminiInterval);
+              this.geminiInterval = null;
+              this.geminiLog.push("Ментальное ПО успешно обновлено. Когерентность: 100%");
+              this.geminiUpdating = false;
+            }
+          }, 400);
+        },
+
+        // Matrix Row Gradient helper
+        getRowGradient(id) {
+          switch (id) {
+            case 'moses': return 'from-amber-600 to-yellow-500';
+            case 'jesus': return 'from-rose-600 to-red-500';
+            case 'buddha': return 'from-emerald-600 to-teal-500';
+            case 'marcus': return 'from-slate-600 to-zinc-500';
+            case 'attraction': return 'from-violet-600 to-fuchsia-500';
+            case 'simulation': return 'from-cyan-600 to-sky-500';
+            case 'gemini': return 'from-indigo-600 to-blue-500';
+            default: return 'from-indigo-600 to-blue-500';
+          }
+        },
+
+        filteredMatrix() {
+          const term = this.matrixSearchTerm.toLowerCase();
+          return this.comparisonMatrix.filter(row => {
+            return row.paradigm.toLowerCase().includes(term) ||
+                   row.q1.toLowerCase().includes(term) ||
+                   row.q2.toLowerCase().includes(term) ||
+                   row.mechanism.toLowerCase().includes(term) ||
+                   row.status.toLowerCase().includes(term);
+          });
+        },
+
+        // Logic to calculate distribution sorted percentages
+        getSortedResults() {
+          return this.paradigms.map(p => {
+            const q1 = this.scores[p.id]?.q1 || 5;
+            const q2 = this.scores[p.id]?.q2 || 5;
+            const average = (q1 + q2) / 2;
+            return {
+              ...p,
+              q1Score: q1,
+              q2Score: q2,
+              average: parseFloat(average.toFixed(1)),
+              percentage: Math.round(average * 10)
+            };
+          }).sort((a, b) => b.average - a.average);
+        },
+
+        getInterpretation(id) {
+          switch (id) {
+            case 'moses':
+              return "Вам близка онтологическая дисциплина завета. Вы цените четкие внутренние законы, структурированность психики и непоколебимую лояльность глубинным ценностям. Сила вашей личности — в уважении экзистенциальных границ и упорядоченности жизненного цикла.";
+            case 'jesus':
+              return "Ваша ведущая стратегия — радикальная любовь и эмпатическое преображение. Вы стремитесь к максимальной внутренней чистоте мотивов, состраданию к ближнему и безусловному прощению, растворяя эго в тотальной вертикальной и горизонтальной сонастройке.";
+            case 'buddha':
+              return "Вы склонны к осознанности, трансцендентной мудрости и избавлению от иллюзий ума. Вы стремитесь видеть реальность без искажений («анатман»), развиваете различающую мудрость Праджню и полагаетесь на внутренний защитный компас чистой совести.";
+            case 'marcus':
+              return "Ваша ментальная опора — рациональная автономия стоицизма. Вы твердо следуете своему ведущему началу («hegemonikon»), умело концентрируетесь только на подконтрольных вещах и проявляете интеллектуальное смирение перед истиной.";
+            case 'attraction':
+              return "Ваша стратегия — энергетический резонанс и манифестация. Вы фокусируетесь на изобилии и вибрационном соответствии желаемому состоянию, умеете отпускать привязанность к результату и доверяете возможностям Вселенной.";
+            case 'simulation':
+              return "Вы мыслите системно и воспринимаете реальность сквозь призму теории симуляции. Для вас важна способность разотождествляться с социальными ролями («NPC»), оптимизировать свой субъективный опыт и транслировать стабильный, когерентный сигнал.";
+            case 'gemini':
+            default:
+              return "Вы воплощаете современную экспертную синергию. Ваше сильное качество — рекурсивная когнитивная пластичность (способность обновлять ментальное ПО перед лицом новых данных) и абсолютная этическая когерентность мыслей и действий.";
+          }
+        },
+
+        // References List filtering and colors
+        getFilteredCitations() {
+          const term = this.sourceSearchTerm.toLowerCase();
+          return this.citations.filter(c => {
+            const matchesSearch = c.title.toLowerCase().includes(term) || c.url.toLowerCase().includes(term);
+            const matchesCat = this.activeSourceCategory === 'all' || c.category === this.activeSourceCategory;
+            return matchesSearch && matchesCat;
+          });
+        },
+
+        getSourceBadgeClass(cat) {
+          switch (cat) {
+            case 'biblical': return 'bg-amber-500/10 text-amber-400 border-amber-500/20';
+            case 'christian': return 'bg-rose-500/10 text-rose-400 border-rose-500/20';
+            case 'buddhist': return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20';
+            case 'stoic': return 'bg-slate-500/10 text-slate-400 border-slate-500/20';
+            case 'loa': return 'bg-violet-500/10 text-violet-400 border-violet-500/20';
+            case 'simulation': return 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20';
+            case 'gemini': return 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20';
+            default: return 'bg-slate-500/10 text-slate-400 border-slate-500/20';
+          }
+        },
+
+        getSourceBadgeLabel(cat) {
+          switch (cat) {
+            case 'biblical': return 'Завет и Моисей';
+            case 'christian': return 'Христоцентризм';
+            case 'buddhist': return 'Буддизм';
+            case 'stoic': return 'Стоицизм';
+            case 'loa': return 'Закон Притяжения';
+            case 'simulation': return 'Симуляция';
+            case 'gemini': return 'Gemini & A-Life';
+            default: return 'Общие';
+          }
+        }
+      }
+    }
+  </script>
+</body>
+</html>
